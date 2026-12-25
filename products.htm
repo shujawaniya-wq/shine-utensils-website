@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShineUtensils</title>
+    <link rel="stylesheet" href="css of shineutensils/products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap">
+    <!-- NAVBAR CART ICON -->
+<style>
+    #cart-btn {
+        position: fixed;
+        top: 10px;
+        right: 20px;
+        background: #fff;
+        border: 1px solid #333;
+        padding: 5px 10px;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        z-index: 9999;
+    }
+    
+    #cart-count {
+        font-weight: bold;
+        color: red;
+    }
+    </style>
+    
+    <button id="cart-btn">
+        🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+    
+    <script>
+    // CART ARRAY
+    let cart = [];
+    
+    // SELECT ALL ADD TO CART BUTTONS
+    function initCart() {
+        const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+        const cartCount = document.getElementById('cart-count');
+        const cartBtn = document.getElementById('cart-btn');
+    
+        // ADD ITEM TO CART
+        addToCartBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const name = btn.getAttribute('data-name') || btn.textContent || "Product";
+                const price = parseFloat(btn.getAttribute('data-price')) || 0;
+    
+                cart.push({ name, price });
+                cartCount.textContent = cart.length;
+                alert(`${name} added to cart!`);
+            });
+        });
+    
+        // VIEW CART
+        cartBtn.addEventListener('click', () => {
+            if(cart.length === 0){
+                alert("Your cart is empty!");
+                return;
+            }
+            let list = "Your Cart:\n\n";
+            cart.forEach((item, i) => {
+                list += `${i+1}. ${item.name} - $${item.price}\n`;
+            });
+            alert(list);
+        });
+    }
+    
+    // INIT CART AFTER DOM LOAD
+    document.addEventListener('DOMContentLoaded', initCart);
+    </script>
+    
+
+
+    
+
+
+    
+</head>
+<body>
+    <!-- navbarstarts -->
+
+     <!-- Navbar -->
+     <header>
+        <div class="container">
+            <nav>
+                <a href="contact.htm" class="logo">
+                    <img src="images/shine utensils logo.png" alt="ShineUtensils Logo" />
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.htm">Home</a></li>
+                    <li><a href="products.htm">Products</a></li>
+                    <li><a href="about.htm">About</a></li>
+                    <li><a href="contact.htm">Contact</a></li>
+                    <li><a href="comparison.htm">Comparison</a></li>
+                    <li><a href="feedback.htm">Feedback</a></li>
+                    <li><a href="discount.htm">Discount</a></li>
+                    <li><a href="faq.htm">FAQ</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+
+
+            </nav>
+        </div>
+    </header>
+
+
+
+
+
+    <!-- navbarends -->
+
+
+
+    <!-- mainstuff -->
+
+
+    <!-- Hero Section -->
+<section class="hero-section">
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="images/utensils.mp4" type="video/mp4">
+        Your browser doesn’t support the video tag.
+    </video>
+
+    <div class="hero-content">
+        <h1 class="hero-headline">Explore out premium utensils</h1>
+        <p class="hero-subtitle">Grab your favorites before the offer ends!</p>
+        <a href="discount.htm" class="hero-cta">Shop Now</a>
+    </div>
+</section>
+
+
+
+   
+
+        <!-- Products Grid -->
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="images/Stainless Steel Spatula.jpg" alt="Stainless Steel Spatula" class="product-image">
+                    <span class="product-badge">Bestseller</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Stainless Steel Spatula</h3>
+                    <p class="product-description">Ergonomic design with heat-resistant handle. Perfect for flipping and serving.</p>
+                    <div class="product-price">$12.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" data-name="Knife Set" data-price="50">Add to Cart</button>
+
+                        <button class="view-details-btn">View Details</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="images/Chef's Knife Set.jpg" alt="Chef's Knife Set" class="product-image">
+                    <span class="product-badge">New</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Chef's Knife Set</h3>
+                    <p class="product-description">Professional-grade stainless steel blades with precision cutting edge.</p>
+                    <div class="product-price">$89.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" data-name="Knife Set" data-price="50">Add to Cart</button>
+
+                        <button class="view-details-btn">View Details</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="images/Mixing Bowl Set.jpg" alt="Mixing Bowl Set" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Mixing Bowl Set</h3>
+                    <p class="product-description">Nestable design with non-slip bases. Includes 3 sizes for all your needs.</p>
+                    <div class="product-price">$34.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" data-name="Knife Set" data-price="50">Add to Cart</button>
+
+                        <button class="view-details-btn">View Details</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="images/Balloon Whisk k.jpg" alt="Balloon Whisk" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Balloon Whisk</h3>
+                    <p class="product-description">Premium stainless steel wires for efficient mixing and whipping.</p>
+                    <div class="product-price">$14.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" data-name="Knife Set" data-price="50">Add to Cart</button>
+
+                        <button class="view-details-btn">View Details</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="images/Measuring Cups Set.jpg" alt="Measuring Cups Set" class="product-image">
+                    <span class="product-badge">Sale</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Measuring Cups Set</h3>
+                    <p class="product-description">Accurate measurements with clear markings. Stackable for easy storage.</p>
+                    <div class="product-price">$19.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" data-name="Knife Set" data-price="50">Add to Cart</button>
+
+                        <button class="view-details-btn">View Details</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="images/Vegetable Peeler.jpg" alt="Vegetable Peeler" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Vegetable Peeler</h3>
+                    <p class="product-description">Sharp stainless steel blade with comfortable ergonomic handle.</p>
+                    <div class="product-price">$9.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" data-name="Knife Set" data-price="50">Add to Cart</button>
+
+                        <button class="view-details-btn">View Details</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="images/Bamboo Cutting Board.jpg" alt="Bamboo Cutting Board" class="product-image">
+                    <span class="product-badge">Eco-Friendly</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Bamboo Cutting Board</h3>
+                    <p class="product-description">Sustainable bamboo with juice groove and easy-grip handles.</p>
+                    <div class="product-price">$24.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" data-name="Knife Set" data-price="50">Add to Cart</button>
+
+                        <button class="view-details-btn">View Details</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="images/Stainless Steel Colander.jpg" alt="Stainless Steel Colander" class="product-image">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Stainless Steel Colander</h3>
+                    <p class="product-description">Fine mesh design with sturdy base and comfortable handles.</p>
+                    <div class="product-price">$22.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" data-name="Knife Set" data-price="50">Add to Cart</button>
+
+                        <button class="view-details-btn">View Details</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Footer -->
+  <footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Shinetool</h3>
+                <p>Premium utensils for every kitchen. Quality, durability, and elegance in every product.</p>
+                <div class="social-links">
+                    <a href="https://r.search.yahoo.com/_ylt=Awr4_Zv.OxBpr4sLJVJXNyoA;_ylu=Y29sbwNncTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1763881215/RO=10/RU=https%3a%2f%2fwww.facebook.com%2f/RK=2/RS=Pq2WQblxEdmy_9ITCypStDRi4Y0-" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                      <a href="https://r.search.yahoo.com/_ylt=Awr.zaO.IRxpmkwClOZXNyoA;_ylu=Y29sbwNncTEEcG9zAzIEdnRpZAMEc2VjA3Ny/RV=2/RE=1764660926/RO=10/RU=https%3a%2f%2ftwitter.com%2f/RK=2/RS=syTmLl0p.Lb3a9.el4UCFOvDUAk-" target="_blank"><i class="fab fa-twitter"></i></a>
+                      <a href="https://r.search.yahoo.com/_ylt=AwrOozXdIRxp8wEAC1ZXNyoA;_ylu=Y29sbwNncTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1764660957/RO=10/RU=https%3a%2f%2fwww.instagram.com%2f/RK=2/RS=PAcgK2MdlacOd8hIrF4pFmUXr7k-" target="_blank"><i class="fab fa-instagram"></i></a>
+                      <a href="https://r.search.yahoo.com/_ylt=AwrjeRgFIhxpACkCS3VXNyoA;_ylu=Y29sbwNncTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1764660997/RO=10/RU=https%3a%2f%2fwww.pinterest.com%2f/RK=2/RS=xzkaFlehIdsuxVvhwLrX77UBclA-" target="_blank"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.htm">Home</a></li>
+                    <li><a href="products.htm">Products</a></li>
+                    <li><a href="about.htm">About Us</a></li>
+                    <li><a href="contact.htm">Contact</a></li>
+                    <li><a href="comparison.htm">Comperision</a></li>
+                    <li><a href="feedback.htm">Feedback</a></li>
+                    <li><a href="discount.htm">Discount</a></li>
+                    <li><a href="faq.htm">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="#">Knives</a></li>
+                    <li><a href="#">Pots & Pans</a></li>
+                    <li><a href="#">Utensils</a></li>
+                    <li><a href="#">Bakeware</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Kitchen Street, Culinary City</li>
+                    <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                    <li><i class="fas fa-envelope"></i> info@shinetool.com</li>
+                </ul>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Shinetool. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+
+<!-- viewdetail -->
+<script>
+    // select all view details buttons
+    document.querySelectorAll('.view-details-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const card = btn.closest('.product-card');
+            const name = card.querySelector('.product-name').textContent.trim();
+            const desc = card.querySelector('.product-description').textContent.trim();
+            const price = card.querySelector('.product-price').textContent.trim();
+            const imgSrc = card.querySelector('.product-image')?.src;
+    
+            const modal = document.getElementById('details-modal');
+            modal.querySelector('#modal-product-name').textContent = name;
+            modal.querySelector('#modal-product-description').textContent = desc;
+            modal.querySelector('#modal-product-price').textContent = price;
+    
+            // optional: show image if you have it in modal
+            let modalImg = modal.querySelector('#modal-product-image');
+            if(!modalImg){
+                modalImg = document.createElement('img');
+                modalImg.id = 'modal-product-image';
+                modalImg.style.maxWidth = '100%';
+                modalImg.style.marginBottom = '10px';
+                modal.querySelector('div').prepend(modalImg);
+            }
+            if(imgSrc) modalImg.src = imgSrc;
+    
+            modal.style.display = 'flex';
+        });
+    });
+    </script>
+<!-- viewdetail     -->
+<div id="details-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:9999;">
+<div style="background:#fff; padding:20px; border-radius:10px; max-width:400px; text-align:center; position:relative;">
+    <!-- Image will be injected here -->
+    <h2 id="modal-product-name"></h2>
+    <p id="modal-product-description"></p>
+    <div id="modal-product-price" style="font-weight:bold; margin-top:10px;"></div>
+    <button onclick="document.getElementById('details-modal').style.display='none'" 
+            style="margin-top:15px;">Close</button>
+</div>
+</div>
+
+ 
+
+
+
+
+
+
+    
+     
+</body>
+</html>
+

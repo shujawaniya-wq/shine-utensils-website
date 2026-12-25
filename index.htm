@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShineUtensils</title>
+    <link rel="stylesheet" href="css of shineutensils/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap">
+    <style>
+        .popup-modal {
+            display: none;
+            position: fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            background: rgba(0,0,0,0.7);
+            align-items:center; justify-content:center;
+            z-index: 1000;
+        }
+        .popup-content {
+            background:#fff; padding:20px; border-radius:10px; max-width:450px; text-align:center; position:relative;
+        }
+        .popup-close {
+            position:absolute; top:10px; right:15px; cursor:pointer; font-size:20px;
+        }
+      
+          
+            
+    
+            /* MOBILE MENU */
+            @media(max-width:768px){
+                .nav-links{
+                    position:fixed;
+                    top:0;
+                    right:-100%;
+                    height:100vh;
+                    width:250px;
+                    background:#fff;
+                    flex-direction:column;
+                    gap:20px;
+                    padding:80px 30px;
+                    transition:0.3s ease-in-out;
+                }
+    
+                .nav-links.active{
+                    right:0;
+                }
+    
+                .hamburger{
+                    display:block;
+                }
+            }
+    
+            /* HERO SECTION */
+         +++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+    
+      
+    
+            .products-grid{
+                display:grid;
+                grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+                gap:20px;
+            }
+    
+           
+            .popup-modal{
+                display:none;
+                position:fixed;
+                top:0; left:0;
+                width:100%; height:100%;
+                background:rgba(0,0,0,0.7);
+                align-items:center;
+                justify-content:center;
+                z-index:2000;
+            }
+    
+            .popup-content{
+                background:#fff;
+                padding:20px;
+                border-radius:10px;
+                max-width:450px;
+                text-align:center;
+                position:relative;
+            }
+    
+            .popup-close{
+                position:absolute;
+                top:10px;
+                right:15px;
+                cursor:pointer;
+                font-size:20px;
+            }
+        </style>
+        
+
+
+    
+
+
+    
+</head>
+<body>
+     <!-- navbarstarts -->
+
+    <!-- Navbar Starts -->
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.htm" class="logo">
+                <img src="images/shine utensils logo.png" alt="ShineUtensils Logo" />
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.htm">Home</a></li>
+                <li><a href="products.htm">Products</a></li>
+                <li><a href="about.htm">About</a></li>
+                <li><a href="contact.htm">Contact</a></li>
+                <li><a href="comparison.htm">Comparison</a></li>
+                <li><a href="feedback.htm">Feedback</a></li>
+                <li><a href="discount.htm">Discount</a></li>
+                <li><a href="faq.htm">FAQ</a></li>
+            </ul>
+
+            <!-- Cart icon FIXED and INSIDE navbar -->
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+<!-- Navbar Ends -->
+
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+        <source src="images/utensils.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="video-overlay"></div>
+
+    <div class="hero-content">
+        <h1 class="hero-title">Shine Utensils</h1>
+        <p class="hero-tagline">Premium Utensils for Every Kitchen.</p>
+        <a href="products.htm" class="hero-button">Explore Products</a>
+    </div>
+</section>
+<!-- Hero Section Ends -->
+
+  <!-- Featured Products Section -->
+  <section class="featured-products">
+      <div class="container">
+          <div class="section-title">
+              <h2>Featured Products</h2>
+          </div>
+          <div class="products-grid">
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/knife set 2.jpg" alt="Kitchen Knife Set">
+                    </div>
+                    <div class="product-info">
+                        <h3>Premium Knife Set</h3>
+                        <p>Professional-grade kitchen knives with ergonomic handles</p>
+                        <div class="product-price">$89.99</div>
+                        <div class="product-actions">
+                            <a class="btn add-to-cart" data-name="Premium Knife Set" data-price="89.99">Add to Cart</a>
+
+                            <button class="btn btn-outline view-details" data-popup="popup3">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Popup Modal (move outside the grid) -->
+            <div id="popup3" class="popup-modal">
+                <div class="popup-content">
+                    <span class="popup-close">✖</span>
+                    <h3>Premium Knife Set Details</h3>
+                    <p>Includes: Chef’s knife, paring knife, bread knife, utility knife, and a storage block.</p>
+                    <p>Material: High-carbon stainless steel for long-lasting sharpness.</p>
+                    <p>Ergonomic handles designed for comfort and safety during prolonged use.</p>
+                </div>
+            </div>
+            
+          
+            <script>
+            document.querySelectorAll('.view-details').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const popupId = btn.dataset.popup;
+                    document.getElementById(popupId).style.display = 'flex';
+                });
+            });
+            
+            document.querySelectorAll('.popup-close').forEach(span => {
+                span.addEventListener('click', () => {
+                    span.closest('.popup-modal').style.display = 'none';
+                });
+            });
+            
+            // Optional: click outside popup to close
+            document.querySelectorAll('.popup-modal').forEach(modal => {
+                modal.addEventListener('click', e => {
+                    if(e.target === modal) modal.style.display = 'none';
+                });
+            });
+            </script>
+            
+            
+
+
+               <!-- Stainless Steel Pot Set Card -->
+<div class="product-card">
+    <div class="product-img">
+        <img src="images/stainless.jpg" alt="Stainless Steel Pots">
+    </div>
+    <div class="product-info">
+        <h3>Stainless Steel Pot Set</h3>
+        <p>Durable and elegant pots for all your cooking needs</p>
+        <div class="product-price">$129.99</div>
+        <div class="product-actions">
+            <a class="btn add-to-cart" data-name="Premium Knife Set" data-price="89.99">Add to Cart</a>
+
+      
+            <button class="btn btn-outline view-details" data-popup="popup2">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- Popup Modal for Stainless Steel Pot Set (move outside grid) -->
+<div id="popup2" class="popup-modal">
+    <div class="popup-content">
+        <span class="popup-close">✖</span>
+        <h3>Stainless Steel Pot Set Details</h3>
+        <p>Includes: 3 different sized pots with lids, perfect for all kinds of cooking.</p>
+        <p>Material: Premium stainless steel, rust-resistant and dishwasher safe.</p>
+        <p>Elegant design meets durability—ideal for home and professional kitchens.</p>
+    </div>
+</div>
+
+            
+              
+             <!-- Complete Utensil Set Card -->
+<div class="product-card">
+    <div class="product-img">
+        <img src="images/complete.jpg" alt="Utensil Set">
+    </div>
+    <div class="product-info">
+        <h3>Complete Utensil Set</h3>
+        <p>Everything you need for a well-equipped kitchen</p>
+        <div class="product-price">$59.99</div>
+        <div class="product-actions">
+            <a class="btn add-to-cart" data-name="Premium Knife Set" data-price="89.99">Add to Cart</a>
+
+            <button class="btn btn-outline view-details" data-popup="popup">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- Popup Modal for Complete Utensil Set (move outside grid) -->
+<div id="popup" class="popup-modal">
+    <div class="popup-content">
+        <span class="popup-close">✖</span>
+        <h3>Complete Utensil Set Details</h3>
+        <p>Includes: 1 chef's knife, 1 paring knife, 1 cutting board, 1 set of spoons, and more kitchen essentials.</p>
+        <p>Material: High-quality stainless steel and BPA-free plastic.</p>
+        <p>Perfect for home cooks and professionals alike.</p>
+    </div>
+</div>
+<!-- completeutensilcard -->
+
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+      <div class="container">
+          <div class="about-content">
+              <div class="about-icon">
+                  <i class="fas fa-award"></i>
+              </div>
+              <h2>About Shinetool</h2>
+              <p>At Shinetool, we believe that quality utensils are the foundation of every great meal. For over 20 years, we've been crafting premium kitchen tools that combine durability, functionality, and elegant design. Our commitment to excellence ensures that every product meets the highest standards, making cooking a joy for both professional chefs and home cooks alike.</p>
+              <a href="about.htm" class="btn">Learn More</a>
+          </div>
+      </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+      <div class="container">
+          <div class="section-title">
+              <h2>Customer Reviews</h2>
+          </div>
+          <div class="testimonials-grid">
+              <div class="testimonial-card">
+                  <div class="rating">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                  </div>
+                  <p class="testimonial-text">"The knife set I purchased from Shinetool has completely transformed my cooking experience. The balance and sharpness are unmatched!"</p>
+                  <div class="testimonial-author">
+                      <div class="author-img">
+                          <i class="fas fa-user"></i>
+                      </div>
+                      <div>
+                          <h4>Sarah Johnson</h4>
+                          <p>Home Chef</p>
+                      </div>
+                  </div>
+              </div>
+              <div class="testimonial-card">
+                  <div class="rating">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                  </div>
+                  <p class="testimonial-text">"As a professional chef, I'm very particular about my tools. Shinetool's utensils have exceeded my expectations in both quality and design."</p>
+                  <div class="testimonial-author">
+                      <div class="author-img">
+                          <i class="fas fa-user"></i>
+                      </div>
+                      <div>
+                          <h4>Michael Rodriguez</h4>
+                          <p>Executive Chef</p>
+                      </div>
+                  </div>
+              </div>
+              <div class="testimonial-card">
+                  <div class="rating">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                  </div>
+                  <p class="testimonial-text">"I've had my Shinetool pot set for three years now, and they still look brand new. The investment was absolutely worth it!"</p>
+                  <div class="testimonial-author">
+                      <div class="author-img">
+                          <i class="fas fa-user"></i>
+                      </div>
+                      <div>
+                          <h4>Emily Chen</h4>
+                          <p>Food Blogger</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+      <div class="container">
+          <div class="footer-content">
+              <div class="footer-column">
+                  <h3>Shinetool</h3>
+                  <p>Premium utensils for every kitchen. Quality, durability, and elegance in every product.</p>
+                  <div class="social-links">
+                      <a href="https://r.search.yahoo.com/_ylt=Awr4_Zv.OxBpr4sLJVJXNyoA;_ylu=Y29sbwNncTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1763881215/RO=10/RU=https%3a%2f%2fwww.facebook.com%2f/RK=2/RS=Pq2WQblxEdmy_9ITCypStDRi4Y0-" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                      <a href="https://r.search.yahoo.com/_ylt=Awr.zaO.IRxpmkwClOZXNyoA;_ylu=Y29sbwNncTEEcG9zAzIEdnRpZAMEc2VjA3Ny/RV=2/RE=1764660926/RO=10/RU=https%3a%2f%2ftwitter.com%2f/RK=2/RS=syTmLl0p.Lb3a9.el4UCFOvDUAk-" target="_blank"><i class="fab fa-twitter"></i></a>
+                      <a href="https://r.search.yahoo.com/_ylt=AwrOozXdIRxp8wEAC1ZXNyoA;_ylu=Y29sbwNncTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1764660957/RO=10/RU=https%3a%2f%2fwww.instagram.com%2f/RK=2/RS=PAcgK2MdlacOd8hIrF4pFmUXr7k-" target="_blank"><i class="fab fa-instagram"></i></a>
+                      <a href="https://r.search.yahoo.com/_ylt=AwrjeRgFIhxpACkCS3VXNyoA;_ylu=Y29sbwNncTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1764660997/RO=10/RU=https%3a%2f%2fwww.pinterest.com%2f/RK=2/RS=xzkaFlehIdsuxVvhwLrX77UBclA-" target="_blank"><i class="fab fa-pinterest"></i></a>
+                  </div>
+              </div>
+              <div class="footer-column">
+                  <h3>Quick Links</h3>
+                  <ul>
+                      <li><a href="index.htm">Home</a></li>
+                      <li><a href="products.htm">Products</a></li>
+                      <li><a href="about.htm">About Us</a></li>
+                      <li><a href="contact.htm">Contact</a></li>
+                      <li><a href="feedback.htm">FAQs</a></li>
+                  </ul>
+              </div>
+              <div class="footer-column">
+                  <h3>Categories</h3>
+                  <ul>
+                      <li><a href="#">Knives</a></li>
+                      <li><a href="#">Pots & Pans</a></li>
+                      <li><a href="#">Utensils</a></li>
+                      <li><a href="#">Bakeware</a></li>
+                      <li><a href="#">Accessories</a></li>
+                  </ul>
+              </div>
+              <div class="footer-column">
+                  <h3>Contact Us</h3>
+                  <ul>
+                      <li><i class="fas fa-map-marker-alt"></i> 123 Kitchen Street, Culinary City</li>
+                      <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                      <li><i class="fas fa-envelope"></i> info@shinetool.com</li>
+                  </ul>
+                  <form class="newsletter-form">
+                      <input type="email" placeholder="Your email">
+                      <button type="submit">Subscribe</button>
+                  </form>
+              </div>
+          </div>
+          <div class="copyright">
+              <p>&copy; 2025 Shinetool. All Rights Reserved.</p>
+          </div>
+      </div>
+  </footer>
+
+
+
+
+
+  <!-- java script fot html -->
+
+  <script>
+    
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+
+   
+
+
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+</script>
+
+   <!-- java script fot html -->
+
+
+
+   <!-- javaforaddocart -->
+   <script>
+    let cart = [];
+    
+    const cartCount = document.getElementById('cart-count');
+    const cartIcon = document.querySelector('.cart-icon');
+    
+    // Add to Cart functionality
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const name = btn.dataset.name;
+            const price = parseFloat(btn.dataset.price);
+            cart.push({ name, price });
+            cartCount.textContent = cart.length;
+            alert(`${name} added to cart!`);
+        });
+    });
+    
+    // Optional: show cart details on clicking cart icon
+    cartIcon.addEventListener('click', () => {
+        if(cart.length === 0){
+            alert('Your cart is empty!');
+            return;
+        }
+        let list = "Your Cart:\n\n";
+        cart.forEach((item, i) => {
+            list += `${i+1}. ${item.name} - $${item.price}\n`;
+        });
+        alert(list);
+    });
+    </script>
+    <!-- javaforaddtocart -->
+
+    
+</body>
+
+
+</html>

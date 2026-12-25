@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css of shineutensils/discount.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap">
+    
+
+
+</head>
+<body>
+    <!-- navbarstarts -->
+
+     <!-- Navbar -->
+     <header>
+        <div class="container">
+            <nav>
+                <a href="contact.htm" class="logo">
+                    <img src="images/shine utensils logo.png" alt="ShineUtensils Logo" />
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.htm">Home</a></li>
+                    <li><a href="products.htm">Products</a></li>
+                    <li><a href="about.htm">About</a></li>
+                    <li><a href="contact.htm">Contact</a></li>
+                    <li><a href="comparison.htm">Comparison</a></li>
+                    <li><a href="feedback.htm">Feedback</a></li>
+                    <li><a href="discount.htm">Discount</a></li>
+                    <li><a href="faq.htm">FAQ</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+
+
+            </nav>
+        </div>
+    </header>
+
+
+
+
+
+    <!-- navbarends -->
+
+<!-- our maain code -->
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="images/utensils.mp4" type="video/mp4">
+        Your browser doesn’t support the video tag.
+    </video>
+
+    <div class="hero-content">
+        <h1 class="hero-headline">Exclusive Discounts on Premium Utensils!</h1>
+        <p class="hero-subtitle">Grab your favorites before the offer ends!</p>
+        <a href="#discount-products" class="hero-cta">Shop Now</a>
+    </div>
+</section>
+
+<!-- Limited-Time Offers Banner -->
+<div class="limited-offer-banner">
+    🔥 Limited Offer Ends in <span class="countdown" id="countdown">3 Days 00:00:00</span>
+</div>
+
+<!-- Discount Products Section -->
+<section class="discount-products" id="discount-products">
+    <h2 class="section-title">Featured Discount Products</h2>
+    <div class="products-grid" id="products-grid">
+        <!-- Products will be dynamically loaded here -->
+    </div>
+</section>
+
+<!-- Special Deals Section -->
+<section class="special-deals">
+    <div class="deals-container">
+        <h2 class="deals-title">Special Deals & Coupon Codes</h2>
+        <div class="coupon-codes">
+            <div class="coupon-box">
+                <div class="coupon-code">SAVE20</div>
+                <div class="coupon-desc">Save 20% on orders over $100</div>
+            </div>
+            <div class="coupon-box">
+                <div class="coupon-code">SHINE10</div>
+                <div class="coupon-desc">Extra 10% off stainless steel items</div>
+            </div>
+            <div class="coupon-box">
+                <div class="coupon-code">FREESHIP</div>
+                <div class="coupon-desc">Free shipping on orders over $50</div>
+            </div>
+        </div>
+        <div class="apply-coupon">
+            <h3 class="apply-coupon-title">Apply Coupon Code</h3>
+            <form class="coupon-form" id="coupon-form">
+                <input type="text" class="coupon-input" id="coupon-input" placeholder="Enter coupon code">
+                <button type="submit" class="apply-btn">Apply</button>
+            </form>
+            <div class="coupon-message" id="coupon-message"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-message">Item added to cart!</span>
+</div>
+
+<script>
+    // Sample product data
+    const products = [
+        {
+            id: 1,
+            name: "Premium Stainless Steel Chef Knife",
+            image: "https://m.media-amazon.com/images/I/818xMNO5gAL._AC_SL1500_.jpg",
+            oldPrice: 89.99,
+            newPrice: 62.99,
+            discount: 30
+        },
+        {
+            id: 2,
+            name: "Professional Non-Stick Frying Pan Set",
+            image: "https://m.media-amazon.com/images/I/71GvtenAHtL._AC_SL1500_.jpg",
+            oldPrice: 129.99,
+            newPrice: 90.99,
+            discount: 30
+        },
+        {
+            id: 3,
+            name: "Elegant Ceramic Dinnerware Set",
+            image: "https://m.media-amazon.com/images/I/717p4cwxqkL._AC_.jpg",
+            oldPrice: 149.99,
+            newPrice: 104.99,
+            discount: 30
+        },
+        {
+            id: 4,
+            name: "High-Performance Blender",
+            image: "https://images-na.ssl-images-amazon.com/images/I/61Yg4upc7aL.jpg",
+            oldPrice: 199.99,
+            newPrice: 139.99,
+            discount: 30
+        },
+        {
+            id: 5,
+            name: "Precision Kitchen Scale",
+            image: "https://tse3.mm.bing.net/th/id/OIP.QRY1O_wYS2wyDX3B5rkCqwHaFw?pid=Api&h=220&P=0",
+            oldPrice: 49.99,
+            newPrice: 34.99,
+            discount: 30
+        },
+        {
+            id: 6,
+            name: "Deluxe Measuring Cups & Spoons Set",
+            image: "https://m.media-amazon.com/images/I/61p-1meEORL._AC_SL1500_.jpg",
+            oldPrice: 39.99,
+            newPrice: 27.99,
+            discount: 30
+        },
+        {
+            id: 7,
+            name: "Professional Grade Mixing Bowls",
+            image: "https://m.media-amazon.com/images/I/314UOU+ek3L._AC_.jpg",
+            oldPrice: 69.99,
+            newPrice: 48.99,
+            discount: 30
+        },
+        {
+            id: 8,
+            name: "Premium Silicone Baking Mat Set",
+            image: "https://m.media-amazon.com/images/I/81uADSZRNTL._AC_SL1500_.jpg",
+            oldPrice: 34.99,
+            newPrice: 24.49,
+            discount: 30
+        }
+    ];
+
+    // Render products
+    function renderProducts() {
+        const productsGrid = document.getElementById('products-grid');
+        
+        products.forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card';
+            productCard.innerHTML = `
+                <div class="discount-badge">-${product.discount}%</div>
+                <img src="${product.image}" alt="${product.name}" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">${product.name}</h3>
+                    <div class="price-container">
+                        <span class="old-price">$${product.oldPrice.toFixed(2)}</span>
+                        <span class="new-price">$${product.newPrice.toFixed(2)}</span>
+                    </div>
+                    <button class="add-to-cart" data-id="${product.id}" data-name="${product.name}">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            `;
+            productsGrid.appendChild(productCard);
+        });
+    }
+
+    // Initialize products
+    renderProducts();
+
+    // Add to cart functionality
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('add-to-cart') || e.target.parentElement.classList.contains('add-to-cart')) {
+            const button = e.target.classList.contains('add-to-cart') ? e.target : e.target.parentElement;
+            const productName = button.getAttribute('data-name');
+            
+            // Change button state
+            button.classList.add('added');
+            button.innerHTML = '<i class="fas fa-check"></i> Added to Cart';
+            
+            // Show toast notification
+            showToast(`${productName} added to cart!`);
+            
+            // Reset button after 2 seconds
+            setTimeout(() => {
+                button.classList.remove('added');
+                button.innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
+            }, 2000);
+        }
+    });
+
+    // Toast notification function
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // Countdown timer
+    function startCountdown() {
+        // Set the date we're counting down to (3 days from now)
+        const countDownDate = new Date();
+        countDownDate.setDate(countDownDate.getDate() + 3);
+        
+        // Update the count down every 1 second
+        const x = setInterval(function() {
+            // Get today's date and time
+            const now = new Date().getTime();
+            
+            // Find the distance between now and the count down date
+            const distance = countDownDate - now;
+            
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Display the result in the element with id="countdown"
+            document.getElementById("countdown").innerHTML = 
+                `${days} Days ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // If the count down is finished, write some text
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "EXPIRED";
+            }
+        }, 1000);
+    }
+
+    // Start countdown on page load
+    startCountdown();
+
+    // Coupon form submission
+    document.getElementById('coupon-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const couponInput = document.getElementById('coupon-input');
+        const couponMessage = document.getElementById('coupon-message');
+        const couponCode = couponInput.value.trim().toUpperCase();
+        
+        // Reset message
+        couponMessage.className = 'coupon-message';
+        
+        // Check if coupon is valid
+        if (couponCode === 'SAVE20' || couponCode === 'SHINE10' || couponCode === 'FREESHIP') {
+            couponMessage.textContent = `Coupon "${couponCode}" applied successfully!`;
+            couponMessage.classList.add('success');
+            
+            // Show toast notification
+            showToast(`Coupon "${couponCode}" applied!`);
+        } else if (couponCode === '') {
+            couponMessage.textContent = 'Please enter a coupon code.';
+            couponMessage.classList.add('error');
+        } else {
+            couponMessage.textContent = `Coupon "${couponCode}" is not valid.`;
+            couponMessage.classList.add('error');
+        }
+        
+        // Clear input
+        couponInput.value = '';
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>
+<!-- 
+ourmaincode -->
+
+
+
+ <!-- Footer -->
+ <footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Shinetool</h3>
+                <p>Premium utensils for every kitchen. Quality, durability, and elegance in every product.</p>
+                <div class="social-links">
+                    <a href="https://r.search.yahoo.com/_ylt=Awr4_Zv.OxBpr4sLJVJXNyoA;_ylu=Y29sbwNncTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1763881215/RO=10/RU=https%3a%2f%2fwww.facebook.com%2f/RK=2/RS=Pq2WQblxEdmy_9ITCypStDRi4Y0-" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                      <a href="https://r.search.yahoo.com/_ylt=Awr.zaO.IRxpmkwClOZXNyoA;_ylu=Y29sbwNncTEEcG9zAzIEdnRpZAMEc2VjA3Ny/RV=2/RE=1764660926/RO=10/RU=https%3a%2f%2ftwitter.com%2f/RK=2/RS=syTmLl0p.Lb3a9.el4UCFOvDUAk-" target="_blank"><i class="fab fa-twitter"></i></a>
+                      <a href="https://r.search.yahoo.com/_ylt=AwrOozXdIRxp8wEAC1ZXNyoA;_ylu=Y29sbwNncTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1764660957/RO=10/RU=https%3a%2f%2fwww.instagram.com%2f/RK=2/RS=PAcgK2MdlacOd8hIrF4pFmUXr7k-" target="_blank"><i class="fab fa-instagram"></i></a>
+                      <a href="https://r.search.yahoo.com/_ylt=AwrjeRgFIhxpACkCS3VXNyoA;_ylu=Y29sbwNncTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1764660997/RO=10/RU=https%3a%2f%2fwww.pinterest.com%2f/RK=2/RS=xzkaFlehIdsuxVvhwLrX77UBclA-" target="_blank"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.htm">Home</a></li>
+                    <li><a href="products.htm">Products</a></li>
+                    <li><a href="about.htm">About</a></li>
+                    <li><a href="contact.htm">Contact</a></li>
+                    <li><a href="comparison.htm">Comparison</a></li>
+                    <li><a href="feedback.htm">Feedback</a></li>
+                    <li><a href="discount.htm">Discount</a></li>
+                    <li><a href="faq.htm">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="#">Knives</a></li>
+                    <li><a href="#">Pots & Pans</a></li>
+                    <li><a href="#">Utensils</a></li>
+                    <li><a href="#">Bakeware</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Kitchen Street, Culinary City</li>
+                    <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                    <li><i class="fas fa-envelope"></i> info@shinetool.com</li>
+                </ul>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Shinetool. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating Cart Icon -->
+<button id="cart-btn" style="
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #ff6f61;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 9999;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</button>
+
+<script>
+    let cartItems = [];
+    
+    // update cart icon count
+    function updateCartCount() {
+        document.getElementById('cart-count').textContent = cartItems.length;
+    }
+    
+    // handle Add to Cart button clicks
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('add-to-cart') || e.target.closest('.add-to-cart')) {
+            const button = e.target.classList.contains('add-to-cart') ? e.target : e.target.closest('.add-to-cart');
+            const id = button.getAttribute('data-id');
+            const name = button.getAttribute('data-name');
+    
+            // add to cart
+            cartItems.push({id, name});
+            updateCartCount();
+    
+            // optional: show toast
+            showToast(`${name} added to cart!`);
+        }
+    });
+    
+    // show cart details when clicking the cart icon
+    document.getElementById('cart-btn').addEventListener('click', () => {
+        if(cartItems.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+        let message = "Your Cart:\n\n";
+        cartItems.forEach((item, index) => {
+            message += `${index + 1}. ${item.name}\n`;
+        });
+        alert(message);
+    });
+    </script>
+    
+
+
+
+
+
+    
+     
+</body>
+</html>
